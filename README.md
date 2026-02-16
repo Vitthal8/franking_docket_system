@@ -162,4 +162,4 @@ franking_docket_system/
 Proprietary - Internal Use Only
 
 ## Support
-For support and queries, contact: support@yourcompany.com
+For support and queries, contact: vittalmali3@gmail.com
