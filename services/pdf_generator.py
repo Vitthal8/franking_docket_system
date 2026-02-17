@@ -114,7 +114,7 @@ class PDFGenerator:
 
         # Despatch no + date
         story.append(Table([[
-            _p(f"Despatch No.   <b>{dispatch_display}</b>", self.s_bold),
+            _p(f"Dispatch No.   <b>{dispatch_display}</b>", self.s_bold),
             _p(f"DATE : <b>{date_str}</b>", self.s_right_b),
         ]], colWidths=["70%","30%"],
         style=[("VALIGN",(0,0),(-1,-1),"MIDDLE")]))
@@ -127,15 +127,15 @@ class PDFGenerator:
         story.append(Spacer(1,1*mm))
         story.append(_p(
             "Machine franked Articled of the following frank value are tendered are separate bundles as show against each below:",
-            self.s_small))
+            self.s_normal))
         story.append(Spacer(1,1*mm))
 
         # Date stamp / Signature header
-        story.append(Table([[
-            _p("Date Stamp of Office of posting:", self.s_normal),
-            _p("(Signature of Licencee)", self.s_right),
-        ]], colWidths=["60%","40%"],
-        style=[("VALIGN",(0,0),(-1,-1),"BOTTOM"),("BOTTOMPADDING",(0,0),(-1,-1),10)]))
+        # story.append(Table([[
+        #     _p("Date Stamp of Office of posting:", self.s_normal),
+        #     _p("(Signature of Licencee)", self.s_right),
+        # ]], colWidths=["60%","40%"],
+        # style=[("VALIGN",(0,0),(-1,-1),"BOTTOM"),("BOTTOMPADDING",(0,0),(-1,-1),10)]))
 
         # Article table
         story += self._article_table(arts)
@@ -186,8 +186,8 @@ class PDFGenerator:
         ]))
         story.append(cert)
         story.append(Spacer(1,2*mm))
-        story.append(_p(cust_addr, ParagraphStyle("ar", fontName="Helvetica",
-                                                   fontSize=7, leading=9, alignment=TA_RIGHT)))
+        # story.append(_p(cust_addr, ParagraphStyle("ar", fontName="Helvetica",
+        #                                            fontSize=7, leading=9, alignment=TA_RIGHT)))
         return story
 
     @staticmethod
@@ -291,6 +291,7 @@ class PDFGenerator:
             [_p("3. Credit meter after dispatch:",           self.s_bold), _p(f"{cm_after:.2f}",   self.s_normal)],
             [_p("4. Ascending meter after dispatch:",        self.s_bold), _p(f"{asc_after:.2f}",  self.s_normal)],
             [_p("5. No. of dispatches made during the day:", self.s_bold), _p(str(dispatch_no),    self.s_normal)],
+            [_p("6. ", self.s_bold), _p(f"{total_val:.2f}", self.s_normal)],
         ], colWidths=[8*cm, None])
         meter.setStyle(TableStyle([
             ("VALIGN",       (0,0),(-1,-1),"MIDDLE"),
@@ -301,7 +302,7 @@ class PDFGenerator:
         story.append(Spacer(1,2*mm))
 
         story.append(Table([[
-            _p(f"{total_val:.2f}", self.s_bold),
+             _p(f"", self.s_bold),
             _p("(Signature of Licencee)", self.s_right),
         ]], colWidths=["50%","50%"],
         style=[("VALIGN",(0,0),(-1,-1),"BOTTOM"),("BOTTOMPADDING",(0,0),(-1,-1),16)]))
